@@ -1,0 +1,42 @@
+:root {
+    /* COLORES PRINCIPALES */
+    --color-primary: #FF2525;           /* Color principal y color borde de botón o tarjeta seleccionada */
+    --color-primary-hover: #FF4545;     /* Rojo al pasar el ratón */
+
+    /* COLORES DE FONDO */
+    --color-background: #141416;      /* Fondo general de la web */
+    --color-header: #1B1B1F;         /* Fondo de la cabecera */
+    --color-card: #252529;          /* Fondo de las tarjetas de las radios */
+    --color-input: #202024;         /* Fondo del buscador y filtros */
+
+    /* COLORES DE TEXTO */
+    --color-text: #FFFFFF;              /* Títulos, nombres y texto principal */
+    --color-text-secondary: #B9B9B9;    /* Países, urls, etc - texto secundario */
+    --color-text-muted: #808080;         /* Texto de menor importancia */
+
+    /* COLORES DE ESTADO */
+    --color-success: #22C55E;           /* Mensajes exitosos */
+    --color-error: #FF2525;             /* Mensajes de error */
+
+    /* BORDES */            
+    --color-border: #B9B9B9;            /* Borde blanquecino de los botones, tarjetas y buscador */
+    --border-radius-sm: 8px;              /* Esquinas ligeramente redondeadas */
+    --border-radius-md: 12px;             /* Imágenes de las emisoras */
+    --border-radius-lg: 20px;             /* Tarjetas y contenedores */
+    --border-radius-pill: 50px;           /* Buscador, filtros y botones */
+
+    /* TIPOGRAFÍA */
+    --font-family: 'Roboto', Arial, sans-serif;
+    --font-size-sm: 12px;           /* Textos pequeños */
+    --font-size-md: 14px;           /* Información secundaria */
+    --font-size-base: 16px;         /* Texto general y botones */
+    --font-size-lg: 20px;           /* Nombres de emisoras */
+    --font-size-xl: 24px;           /* Títulos de secciones */
+
+
+    /* SOMBRAS Y EFECTOS NEÓN */
+    --shadow-neon: 0 0 12px rgba(255, 37, 37, 0.5);         /* Resplandor rojo de botones y filtros seleccionados */
+    --shadow-white: 0 0 8px rgba(255, 255, 255, 0.3);       /* Resplandor blanco */
+
+
+}
