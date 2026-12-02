@@ -1,5 +1,50 @@
+import { useState,useEffect } from 'react'
+import { consoleLog } from './services/logService'
+import { fetchRadios } from './services/apiService';
 
 function App() {
+
+  const [radios, setRadios] = useState([]);
+  const [loading,setLoading] = useState(true);
+  const [error,setError] = useState(null);
+
+
+  useEffect(()=>{
+    const controller = new AbortController();
+    const getRadiosFromApi = async()=>{
+      const result = await fetchRadios(controller.signal);
+      if(result.error){
+        consoleLog(result);
+        if(result.error.name !== "AbortError"){
+          setError(result.error.message);
+        }
+      }else{
+        setRadios(result.data);
+        setError(null);
+      }
+      setLoading(false);
+    }
+    getRadiosFromApi();
+
+    return ()=> controller.abort();
+  },[])
+
+ 
+ if(loading){
+    return(
+      <p className="loading">Cargando Radios...</p>
+    )
+  }
+  if(error){
+    return(
+      <p className="error">Error: {error}</p>
+    )
+  }
+  if (radios.length === 0) {
+    return (
+      <p className="no_radios">No hay radios</p>
+    )
+  }
 
   return (
     <>
