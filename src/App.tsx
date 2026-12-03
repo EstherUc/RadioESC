@@ -1,16 +1,18 @@
 import { useState,useEffect } from 'react'
 import { consoleLog } from './services/logService'
 import { fetchRadios } from './services/apiService';
+import type { IData } from './services/apiService';
 
 function App() {
 
-  const [radios, setRadios] = useState([]);
+  const [radios, setRadios] = useState<IData[]>([]);
   const [loading,setLoading] = useState(true);
-  const [error,setError] = useState(null);
+  const [error,setError] = useState<string | null>(null);
 
 
   useEffect(()=>{
     const controller = new AbortController();
+
     const getRadiosFromApi = async()=>{
       const result = await fetchRadios(controller.signal);
       if(result.error){
@@ -27,7 +29,7 @@ function App() {
     getRadiosFromApi();
 
     return ()=> controller.abort();
-  },[])
+  },[]);
 
  
  if(loading){
