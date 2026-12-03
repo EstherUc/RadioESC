@@ -71,8 +71,7 @@ function App() {
 
   return (
     <>
-      {/* HACK: es para comprobar las emisoras recibidas */}
-            <p>Emisoras encontradas: {radios.length}</p>
+      
     </>
   )
 }
