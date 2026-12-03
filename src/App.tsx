@@ -1,22 +1,41 @@
 import { useState,useEffect } from 'react'
 import { consoleLog } from './services/logService'
 import { fetchRadios } from './services/apiService';
-import type { IData } from './services/apiService';
+import type { IData, IFilters } from './services/apiService';
 
 function App() {
 
   const [radios, setRadios] = useState<IData[]>([]);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState<string | null>(null);
+  //const [filters, setFilters] = useState<IFilters>({});
+
+  // HACK - es para pruebas
+  const [filters, setFilters] = useState<IFilters>({
+    tag: "rock",
+    countrycode: "ES",
+    language: "spanish"
+});
 
 
   useEffect(()=>{
     const controller = new AbortController();
 
     const getRadiosFromApi = async()=>{
-      const result = await fetchRadios(controller.signal);
+
+      setLoading(true); //activar la carga en cada nueva petición
+      setError(null); //limpiar los errores de peticiones anteriores
+
+      const result = await fetchRadios(controller.signal, filters);
+
+      if(controller.signal.aborted){ //si se ha cancelado la petición salimos sin modificar los estados
+        return;
+      }
+
       if(result.error){
+
         consoleLog(result);
+
         if(result.error.name !== "AbortError"){
           setError(result.error.message);
         }
@@ -24,12 +43,14 @@ function App() {
         setRadios(result.data);
         setError(null);
       }
+
       setLoading(false);
     }
     getRadiosFromApi();
 
     return ()=> controller.abort();
-  },[]);
+
+  },[filters]); //se ejecuta cuando cambian los filtros
 
  
  if(loading){
@@ -50,7 +71,8 @@ function App() {
 
   return (
     <>
- 
+      {/* HACK: es para comprobar las emisoras recibidas */}
+            <p>Emisoras encontradas: {radios.length}</p>
     </>
   )
 }
