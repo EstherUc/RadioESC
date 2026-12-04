@@ -3,7 +3,7 @@ import { consoleLog } from '../services/logService'
 import { fetchRadios } from '../services/apiService';
 import type { IData, IFilters } from '../services/apiService';
 
-import StationCard from '../components/StationCard';
+import Card from '../components/station/Card';
 
 
 interface CardsProps{
@@ -71,7 +71,7 @@ function Cards({filters}: CardsProps){
     return(
         <div className="station_list">
         {radios.map((station) => (
-            <StationCard 
+            <Card 
                 stationuuid={station.stationuuid} 
                 favicon={station.favicon}
                 name={station.name}
