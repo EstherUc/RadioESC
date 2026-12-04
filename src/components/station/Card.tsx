@@ -1,7 +1,7 @@
-import StationImage from "./StationImage";
-import StationInfo from "./StationInfo";
+import RadioImage from "./RadioImage";
+import RadioInfo from "./RadioInfo";
 
-interface StationCardProps{
+interface CardProps{
     stationuuid: string;
     favicon: string;
     name: string;
@@ -10,15 +10,15 @@ interface StationCardProps{
     votes: number;
 }
 
-function StationCard({stationuuid, favicon, name, tags, country, votes}: StationCardProps){
+function Card({stationuuid, favicon, name, tags, country, votes}: CardProps){
     return(
         <div className="station_card" key={stationuuid}>
-            <StationImage
+            <RadioImage
             favicon={favicon}
             name={name}
             />
             
-            <StationInfo
+            <RadioInfo
             name={name}
             tags={tags}
             country={country}
@@ -28,4 +28,4 @@ function StationCard({stationuuid, favicon, name, tags, country, votes}: Station
     );
 }
 
-export default StationCard;
+export default Card;
