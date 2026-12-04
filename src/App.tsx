@@ -3,6 +3,8 @@ import { consoleLog } from './services/logService'
 import { fetchRadios } from './services/apiService';
 import type { IData } from './services/apiService';
 
+import StationCard from './components/StationCard';
+
 function App() {
 
   const [radios, setRadios] = useState<IData[]>([]);
@@ -49,9 +51,20 @@ function App() {
   }
 
   return (
-    <>
- 
-    </>
+  <>
+    <div className="station_list">
+      {radios.map((station) => (
+          <StationCard
+            stationuuid={station.stationuuid} 
+            favicon={station.favicon}
+            name={station.name}
+            tags={station.tags}
+            country={station.country}
+            votes={station.votes}
+          />
+      ))}
+    </div>
+  </>
   )
 }
 
