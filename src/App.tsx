@@ -1,13 +1,18 @@
-import { useState,useEffect } from 'react'
+import { useState,useEffect } from 'react';
 import { consoleLog } from './services/logService'
 import { fetchRadios } from './services/apiService';
 import type { IData } from './services/apiService';
+import Navbar from './components/Navbar';
+import { FavoriteProvider } from './context/favoritesContext'
+import Favorites from './pages/Favorites';
+import Home from './pages/Home';
 
 function App() {
 
   const [radios, setRadios] = useState<IData[]>([]);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState<string | null>(null);
+  const [page, setPage] = useState<string>("home");
 
 
   useEffect(()=>{
@@ -31,6 +36,11 @@ function App() {
     return ()=> controller.abort();
   },[]);
 
+  let body = <Home />
+  if (page === "favorites") {
+    body = <Favorites />
+  }
+
  
  if(loading){
     return(
@@ -49,9 +59,10 @@ function App() {
   }
 
   return (
-    <>
- 
-    </>
+      <FavoriteProvider>
+        <Navbar page={page} onPageChange={setPage} />
+        {body}
+      </FavoriteProvider>
   )
 }
 

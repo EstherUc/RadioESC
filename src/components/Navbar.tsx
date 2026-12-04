@@ -1,4 +1,11 @@
-function Navbar({ page, onPageChange }) {
+
+interface INavbar{
+    page: string
+    onPageChange: (pageSection: string) => void
+
+}
+
+function Navbar({ page, onPageChange }: INavbar) {
 
     return (
         <nav>
