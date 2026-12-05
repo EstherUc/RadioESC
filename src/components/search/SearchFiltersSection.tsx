@@ -1,4 +1,5 @@
 import SearchBar from "./SearchBar";
+import '../../styles/search/SearchFiltersSection.css';
 
 
 interface ISearchFiltersSectionProps{

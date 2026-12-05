@@ -1,4 +1,5 @@
 import lupa from '../../assets/icons/lupa.png'; 
+import '../../styles/search/SearchBar.css'
 
 interface ISearchBarProps{
     searchValue: string;
