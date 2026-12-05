@@ -1,11 +1,11 @@
-interface StationInfoProps{
+interface RadioInfoProps{
     name: string;
     tags: string;
     country: string;
     votes: number;
 }
 
-function StationInfo({ name, tags, country, votes }: StationInfoProps) {
+function RadioInfo({ name, tags, country, votes }: RadioInfoProps) {
     return(
         <div className="station_info">
             <p className="station__name">{name}</p>
@@ -16,4 +16,4 @@ function StationInfo({ name, tags, country, votes }: StationInfoProps) {
     );
 }
 
-export default StationInfo;
+export default RadioInfo;
