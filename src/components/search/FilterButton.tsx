@@ -12,13 +12,13 @@ function FilterButton({label, isOpen, onClick}:IFilterButtonProps){
     return(
         
         <button 
-            className={`filter-button ${isOpen ? 'active' : ''}`} 
+            className={`filter-button ${isOpen ? 'filter-button--active' : ''}`}
             type="button"
             onClick={onClick}
             aria-expanded={isOpen}
         >
             {label}
-            <img className="filter-arrow" src={arrowDown} alt="" width={15} height={15} />
+            <img className="filter-button__arrow" src={arrowDown} alt="" width={15} height={15} />
         </button>
     );
 }
