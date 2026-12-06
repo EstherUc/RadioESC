@@ -1,14 +1,19 @@
 import SearchBar from "./SearchBar";
+import FilterBar from "./FilterBar";
 import '../../styles/search/SearchFiltersSection.css';
 
 
 interface ISearchFiltersSectionProps{
+    //Buscador
     searchValue: string;
     onSearch: (value: string) => void;
+    //Botón Género
+    genreValue: string;
+    onGenreSelect: (value: string) => void;
 };
 
 
-function SearchFiltersSection({searchValue, onSearch}: ISearchFiltersSectionProps){
+function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect}: ISearchFiltersSectionProps){
     
     return(
         <section className="search-filters-section">
@@ -16,6 +21,10 @@ function SearchFiltersSection({searchValue, onSearch}: ISearchFiltersSectionProp
                 searchValue={searchValue}
                 onSearch={onSearch}
             />
+            <FilterBar 
+                genreValue={genreValue}  
+                onGenreSelect={onGenreSelect}          
+            />    
         </section>
     );
 }
