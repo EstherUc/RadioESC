@@ -1,0 +1,7 @@
+.station_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
+    gap: 20px;
+    padding: 20px;
+    justify-content: start;
+}

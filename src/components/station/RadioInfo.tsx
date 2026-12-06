@@ -8,9 +8,9 @@ interface RadioInfoProps{
 function RadioInfo({ name, tags, country, votes }: RadioInfoProps) {
     return(
         <div className="station_info">
-            <p className="station__name">{name}</p>
-            <p className="station__tags">{tags}</p>
+            <h1 className="station__name">{name}</h1>
             <p className="station__country">{country}</p>
+            <p className="station__tags">{tags}</p>
             <p className="station__votes">Votos: {votes}</p>
         </div>
     );

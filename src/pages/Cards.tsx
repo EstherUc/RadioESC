@@ -1,3 +1,4 @@
+import styles from "./Cards.module.css";
 import { useState,useEffect } from 'react'
 import { consoleLog } from '../services/logService'
 import { fetchRadios } from '../services/apiService';
@@ -69,15 +70,25 @@ function Cards({filters}: CardsProps){
     }
 
     return(
-        <div className="station_list">
+        <div className={styles.station_list}>
         {radios.map((station) => (
             <Card 
+                key={station.stationuuid}
                 stationuuid={station.stationuuid} 
                 favicon={station.favicon}
                 name={station.name}
                 tags={station.tags}
                 country={station.country}
                 votes={station.votes}
+                url_resolved={station.url_resolved}
+                isPlaying={false}
+                onPlay={(url) => {
+                    console.log("Iniciando reproducción:", station.name);
+                    console.log("URL del audio:", url);
+                }}
+                onPause={() => {
+                    console.log("Pausando reproducción:", station.name);
+                }}
             />
         ))}
         </div>

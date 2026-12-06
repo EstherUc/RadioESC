@@ -1,5 +1,8 @@
+import styles from "./Card.module.css";
+
 import RadioImage from "./RadioImage";
 import RadioInfo from "./RadioInfo";
+import PlayButton from "./PlayButton";
 
 interface CardProps{
     stationuuid: string;
@@ -8,21 +11,35 @@ interface CardProps{
     tags: string;
     country: string;
     votes: number;
+    url_resolved: string,
+    isPlaying: boolean;
+    onPlay: (url:string) => void;
+    onPause: () => void;
 }
 
-function Card({stationuuid, favicon, name, tags, country, votes}: CardProps){
+function Card({stationuuid, favicon, name, tags, country, votes, url_resolved, isPlaying, onPlay, onPause}: CardProps){
+        
     return(
-        <div className="station_card" key={stationuuid}>
+        <div className={styles.card}>
             <RadioImage
-            favicon={favicon}
-            name={name}
+                favicon={favicon}
+                name={name}
             />
             
-            <RadioInfo
-            name={name}
-            tags={tags}
-            country={country}
-            votes={votes}
+            <div className={styles.info}>
+                <RadioInfo
+                    name={name}
+                    tags={tags}
+                    country={country}
+                    votes={votes}
+                />
+            </div>
+
+            <PlayButton
+                url_resolved={url_resolved}
+                isPlaying={isPlaying}
+                onPlay={onPlay}
+                onPause={onPause}
             />
         </div>
     );
