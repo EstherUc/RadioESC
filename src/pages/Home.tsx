@@ -19,8 +19,13 @@ function Home(){
 
 
     const handleCountrySelect = (value: string) => {
-        setFilters((prevFilters) => ({...prevFilters, countrycode: value === prevFilters.countrycode ? '' : value}))
-    }
+        setFilters((prevFilters) => ({...prevFilters, countrycode: value === prevFilters.countrycode ? '' : value}));
+    };
+
+
+    const handleLanguageSelect = (value: string) => {
+        setFilters((prevFilters) => ({...prevFilters, language: value === prevFilters.language ? '' : value}));
+    };
 
 
 
@@ -34,6 +39,8 @@ function Home(){
                 onGenreSelect={handleGenreSelect}
                 countryValue={filters.countrycode ?? ""}
                 onCountrySelect={handleCountrySelect}
+                languageValue={filters.language ?? ""}
+                onLanguageSelect={handleLanguageSelect}
             />
 
             <Cards 

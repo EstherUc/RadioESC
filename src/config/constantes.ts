@@ -120,11 +120,65 @@ const COUNTRY_OPTIONS: IFilterOption[] = [
 
 
 
+const LANGUAGE_OPTIONS: IFilterOption[] = [
+    {
+        textLabel: "Español",
+        optionValue: "spanish"
+    },
+    {
+        textLabel: "Inglés",
+        optionValue: "english"
+    },
+    {
+        textLabel: "Euskera",
+        optionValue: "basque"
+    },
+    {
+        textLabel: "Catalán",
+        optionValue: "catalan"
+    },
+    {
+        textLabel: "Gallego",
+        optionValue: "galician"
+    },
+    {
+        textLabel: "Alemán",
+        optionValue: "german"
+    },
+    {
+        textLabel: "Italiano",
+        optionValue: "italian"
+    },
+    {
+        textLabel: "Portugués",
+        optionValue: "portuguese"
+    },
+    {
+        textLabel: "Neerlandés",
+        optionValue: "dutch"
+    },
+    {
+        textLabel: "Árabe",
+        optionValue: "arabic"
+    },
+    {
+        textLabel: "Japonés",
+        optionValue: "japanese"
+    },
+    {
+        textLabel: "Chino",
+        optionValue: "chinese"
+    }
+];
+
+
+
 
 export {
     ENVIRONMENT,
     API_URL,
     ENDPOINTS,
     GENRE_OPTIONS,
-    COUNTRY_OPTIONS
+    COUNTRY_OPTIONS,
+    LANGUAGE_OPTIONS
 }

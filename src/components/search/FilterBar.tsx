@@ -1,4 +1,4 @@
-import { COUNTRY_OPTIONS, GENRE_OPTIONS } from "../../config/constantes";
+import { COUNTRY_OPTIONS, GENRE_OPTIONS, LANGUAGE_OPTIONS } from "../../config/constantes";
 import type { FilterCategory } from "../../types/filterTypes";
 import { useState } from "react";
 import FilterButton from "./FilterButton";
@@ -11,11 +11,13 @@ interface IFilterBarProps{
     onGenreSelect: (value:string) => void;
     countryValue: string;
     onCountrySelect: (value:string) => void;
+    languageValue: string;
+    onLanguageSelect: (value: string) => void;
 };
 
 
 
-function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect}: IFilterBarProps){
+function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect, languageValue, onLanguageSelect}: IFilterBarProps){
 
     const [openFilter, setOpenFilter]=useState<FilterCategory | null>(null);  //Guarda qué panel está abierto
     
@@ -59,6 +61,14 @@ function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect}: I
                     options= {COUNTRY_OPTIONS}
                     selectedValue = {countryValue}
                     onSelect = {onCountrySelect}    
+                />
+            )}
+
+            {openFilter === "language" && (
+                <FilterOptions 
+                    options= {LANGUAGE_OPTIONS}
+                    selectedValue = {languageValue}
+                    onSelect = {onLanguageSelect}    
                 />
             )}
 
