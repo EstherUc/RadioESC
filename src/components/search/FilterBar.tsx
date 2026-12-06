@@ -3,6 +3,7 @@ import type { FilterCategory } from "../../types/filterTypes";
 import { useState } from "react";
 import FilterButton from "./FilterButton";
 import FilterOptions from "./FilterOptions";
+import "../../styles/search/FilterBar.css";
 
 
 interface IFilterBarProps{

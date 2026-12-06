@@ -1,4 +1,5 @@
 import type { IFilterOption } from "../../types/filterTypes";
+import "../../styles/search/FilterOptions.css";
 
 
 interface IFilterOptionsProps{

@@ -1,0 +1,40 @@
+.filter-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--color-input);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-pill);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    cursor:pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-button:hover {
+    border-color: var(--color-primary);
+}
+
+.filter-button--active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-neon);
+}
+
+
+
+.filter-button__arrow{
+    width: 12px;
+    height: 8px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.filter-button--active .filter-button__arrow {
+    transform: rotate(180deg);
+}
+
+
