@@ -12,12 +12,19 @@ function Home(){
         setFilters((prevFilters) => ({...prevFilters, name: value}));
     };
 
+
+    const handleGenreSelect = (value: string) => {
+        setFilters((prevFilters) => ({...prevFilters, tag: value === prevFilters.tag ? '' : value}));
+    };
+
     return(
         <>
         
             <SearchFiltersSection 
                 searchValue={filters.name ?? ""}
                 onSearch={handleSearch}
+                genreValue={filters.tag ?? ""}
+                onGenreSelect={handleGenreSelect}
             />
 
             <Cards 

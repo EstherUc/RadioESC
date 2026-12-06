@@ -1,4 +1,5 @@
 import arrowDown from '../../assets/icons/flecha_abajo.png';
+import "../../styles/search/FilterButton.css";
 
 interface IFilterButtonProps{
     label: string;
