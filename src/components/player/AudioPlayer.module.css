@@ -1,0 +1,115 @@
+.audio_player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    padding: 10px 15px;
+    box-sizing: border-box;
+}
+
+/* Información de la emisora */
+.audio_player__info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+/* Imagen */
+.audio_player__image {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Nombre y estado */
+.audio_player__details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.audio_player__name {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.audio_player__status {
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+/* Controles */
+.audio_player__controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.audio_player__controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background-color: #333;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.audio_player__controls button:hover {
+    background-color: #555;
+}
+
+.audio_player__controls button:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 3px;
+}
+
+.audio_player__controls button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Mensaje de error */
+.audio_player__error {
+    margin: 0;
+    color: red;
+    font-size: 0.8rem;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 480px) {
+    .audio_player {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .audio_player__image {
+        width: 35px;
+        height: 35px;
+    }
+
+    .audio_player__controls {
+        gap: 5px;
+    }
+
+    .audio_player__controls button {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+}

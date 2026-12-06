@@ -1,3 +1,5 @@
+import styles from "./RadioInfo.module.css";
+
 interface RadioInfoProps{
     name: string;
     tags: string;
@@ -7,11 +9,17 @@ interface RadioInfoProps{
 
 function RadioInfo({ name, tags, country, votes }: RadioInfoProps) {
     return(
-        <div className="station_info">
-            <h1 className="station__name">{name}</h1>
-            <p className="station__country">{country}</p>
-            <p className="station__tags">{tags}</p>
-            <p className="station__votes">Votos: {votes}</p>
+        <div className={styles.station_info}>
+            <h2 className="station__name">{name}</h2>
+            <h3 className="station__country">{country}</h3>
+
+            {tags.trim() !== "" && (
+                <div className={styles.station__tags}>
+                    {tags}
+                </div>
+            )}
+
+            <p className="station__votes">{votes} votos</p>
         </div>
     );
 }

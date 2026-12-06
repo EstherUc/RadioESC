@@ -1,4 +1,4 @@
-.play_button {
+.play__button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -13,11 +13,11 @@
     transition: background-color 0.2s ease;
 }
 
-.play_button:hover {
+.play__button:hover {
     background-color: #555;
 }
 
-.play_button:focus-visible {
+.play__button:focus-visible {
     outline: 2px solid #007bff;
     outline-offset: 3px;
 }

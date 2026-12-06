@@ -37,6 +37,4 @@
     /* SOMBRAS Y EFECTOS NEÓN */
     --shadow-neon: 0 0 12px rgba(255, 37, 37, 0.5);         /* Resplandor rojo de botones y filtros seleccionados */
     --shadow-white: 0 0 8px rgba(255, 255, 255, 0.3);       /* Resplandor blanco */
-
-
 }

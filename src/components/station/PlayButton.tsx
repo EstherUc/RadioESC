@@ -1,19 +1,18 @@
 import styles from "./PlayButton.module.css";
 
 interface PlayButtonProps{
-    url_resolved: string;
     isPlaying: boolean;
-    onPlay: (url: string) => void;
+    onPlay: () => void;
     onPause: () => void;
 }
 
-function PlayButton({url_resolved, isPlaying, onPlay, onPause}:PlayButtonProps){
+function PlayButton({isPlaying, onPlay, onPause}:PlayButtonProps){
 
     const handleClick = () =>{
         if (isPlaying) {
             onPause();
         }else{
-            onPlay(url_resolved);
+            onPlay();
         }
     };
 
