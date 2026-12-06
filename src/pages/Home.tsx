@@ -17,6 +17,13 @@ function Home(){
         setFilters((prevFilters) => ({...prevFilters, tag: value === prevFilters.tag ? '' : value}));
     };
 
+
+    const handleCountrySelect = (value: string) => {
+        setFilters((prevFilters) => ({...prevFilters, countrycode: value === prevFilters.countrycode ? '' : value}))
+    }
+
+
+
     return(
         <>
         
@@ -25,6 +32,8 @@ function Home(){
                 onSearch={handleSearch}
                 genreValue={filters.tag ?? ""}
                 onGenreSelect={handleGenreSelect}
+                countryValue={filters.countrycode ?? ""}
+                onCountrySelect={handleCountrySelect}
             />
 
             <Cards 

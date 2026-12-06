@@ -1,4 +1,4 @@
-import { GENRE_OPTIONS } from "../../config/constantes";
+import { COUNTRY_OPTIONS, GENRE_OPTIONS } from "../../config/constantes";
 import type { FilterCategory } from "../../types/filterTypes";
 import { useState } from "react";
 import FilterButton from "./FilterButton";
@@ -9,11 +9,13 @@ import "../../styles/search/FilterBar.css";
 interface IFilterBarProps{
     genreValue: string;
     onGenreSelect: (value:string) => void;
+    countryValue: string;
+    onCountrySelect: (value:string) => void;
 };
 
 
 
-function FilterBar({genreValue, onGenreSelect}: IFilterBarProps){
+function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect}: IFilterBarProps){
 
     const [openFilter, setOpenFilter]=useState<FilterCategory | null>(null);  //Guarda qué panel está abierto
     
@@ -28,7 +30,7 @@ function FilterBar({genreValue, onGenreSelect}: IFilterBarProps){
         <div className="filter-bar">
             <div className="filter-bar__buttons">
                 <FilterButton 
-                    label = "Género" 
+                    label = "Género"  
                     isOpen ={openFilter === "genre"} 
                     onClick= {() => handleToggleFilter("genre")} 
                 />
@@ -49,6 +51,14 @@ function FilterBar({genreValue, onGenreSelect}: IFilterBarProps){
                     options= {GENRE_OPTIONS}
                     selectedValue = {genreValue}
                     onSelect = {onGenreSelect}    
+                />
+            )}
+
+            {openFilter === "country" && (
+                <FilterOptions 
+                    options= {COUNTRY_OPTIONS}
+                    selectedValue = {countryValue}
+                    onSelect = {onCountrySelect}    
                 />
             )}
 

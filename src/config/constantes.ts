@@ -67,9 +67,64 @@ const GENRE_OPTIONS: IFilterOption[] = [
 
 
 
+const COUNTRY_OPTIONS: IFilterOption[] = [
+    {
+        textLabel: "España",
+        optionValue: "ES"
+    },
+    {
+        textLabel: "EE. UU.",
+        optionValue: "US"
+    },
+    {
+        textLabel: "Reino Unido",
+        optionValue: "GB"
+    },
+    {
+        textLabel: "Alemania",
+        optionValue: "DE"
+    },
+    {
+        textLabel: "Países Bajos",
+        optionValue: "NL"
+    },
+    {
+        textLabel: "Italia",
+        optionValue: "IT"
+    },
+    {
+        textLabel: "Portugal",
+        optionValue: "PT"
+    },
+    {
+        textLabel: "México",
+        optionValue: "MX"
+    },
+    {
+        textLabel: "Argentina",
+        optionValue: "AR"
+    },
+    {
+        textLabel: "Colombia",
+        optionValue: "CO"
+    },
+    {
+        textLabel: "Brasil",
+        optionValue: "BR"
+    },
+    {
+        textLabel: "Canadá",
+        optionValue: "CA"
+    }
+];
+
+
+
+
 export {
     ENVIRONMENT,
     API_URL,
     ENDPOINTS,
-    GENRE_OPTIONS
+    GENRE_OPTIONS,
+    COUNTRY_OPTIONS
 }

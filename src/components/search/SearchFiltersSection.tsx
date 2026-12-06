@@ -10,10 +10,13 @@ interface ISearchFiltersSectionProps{
     //Botón Género
     genreValue: string;
     onGenreSelect: (value: string) => void;
+    //Botón País
+    countryValue: string;
+    onCountrySelect: (value: string) => void;
 };
 
 
-function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect}: ISearchFiltersSectionProps){
+function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect, countryValue, onCountrySelect}: ISearchFiltersSectionProps){
     
     return(
         <section className="search-filters-section">
@@ -23,8 +26,10 @@ function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect}
             />
             <FilterBar 
                 genreValue={genreValue}  
-                onGenreSelect={onGenreSelect}          
-            />    
+                onGenreSelect={onGenreSelect}     
+                countryValue={countryValue}  
+                onCountrySelect={onCountrySelect}     
+            />   
         </section>
     );
 }
