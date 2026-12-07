@@ -18,6 +18,12 @@
     border-color: var(--color-primary);
 }
 
+/* Categoría con un filtro seleccionado */
+.filter-button--selected {
+    background-color: var(--color-filter-selected);
+    border-color: var(--color-primary);
+}
+
 .filter-button--active {
     background-color: var(--color-primary);
     border-color: var(--color-primary);
@@ -36,5 +42,20 @@
 .filter-button--active .filter-button__arrow {
     transform: rotate(180deg);
 }
+
+/* Indicador de filtro seleccionado */
+.filter-button__indicator {
+    color: var(--color-filter-indicator);
+    font-weight: bold;
+    font-size: var(--font-size-sm);
+}
+
+/* Indicador cuando el panel está abierto */
+.filter-button--active .filter-button__indicator {
+    color: var(--color-text);
+}
+
+
+
 
 

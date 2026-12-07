@@ -17,6 +17,8 @@
     /* COLORES DE ESTADO */
     --color-success: #22C55E;           /* Mensajes exitosos */
     --color-error: #FF2525;             /* Mensajes de error */
+    --color-filter-selected: #45191C;     /* Fondo de la categoría con filtro aplicado */
+    --color-filter-indicator: #FF6868;    /* Indicador de filtro seleccionado */
 
     /* BORDES */            
     --color-border: #B9B9B9;            /* Borde blanquecino de los botones, tarjetas y buscador */
