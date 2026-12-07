@@ -1,0 +1,33 @@
+.clear-filters-button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-pill);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.clear-filters-button:hover{
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-neon);
+    color: var(--color-filter-indicator);
+}
+
+.clear-filters-button__icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(1.6);
+}
+
+.clear-filters-button__text{
+    line-height: 1;
+}

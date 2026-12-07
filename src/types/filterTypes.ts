@@ -7,3 +7,6 @@ export interface IFilterOption{
 
 
 export type FilterCategory = "genre" | "country" | "language";
+
+
+export type SortOrder = "asc" | "desc";
