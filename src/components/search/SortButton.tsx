@@ -1,5 +1,5 @@
-
 import type { SortOrder } from "../../types/filterTypes";
+import "../../styles/search/SortButton.css";
 
 
 interface ISortButtonProps{
