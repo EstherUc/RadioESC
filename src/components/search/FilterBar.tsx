@@ -1,8 +1,9 @@
 import { COUNTRY_OPTIONS, GENRE_OPTIONS, LANGUAGE_OPTIONS } from "../../config/constantes";
-import type { FilterCategory } from "../../types/filterTypes";
+import type { FilterCategory, SortOrder } from "../../types/filterTypes";
 import { useState } from "react";
 import FilterButton from "./FilterButton";
 import FilterOptions from "./FilterOptions";
+import SortButton from "./SortButton";
 import "../../styles/search/FilterBar.css";
 
 
@@ -13,11 +14,13 @@ interface IFilterBarProps{
     onCountrySelect: (value:string) => void;
     languageValue: string;
     onLanguageSelect: (value: string) => void;
+    sortOrder: SortOrder;
+    onToggleSort: () => void;
 };
 
 
 
-function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect, languageValue, onLanguageSelect}: IFilterBarProps){
+function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect, languageValue, onLanguageSelect, sortOrder, onToggleSort}: IFilterBarProps){
 
     const [openFilter, setOpenFilter]=useState<FilterCategory | null>(null);  //Guarda qué panel está abierto
     
@@ -45,6 +48,10 @@ function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect, la
                     label = "Idioma" 
                     isOpen ={openFilter === "language"} 
                     onClick= {() => handleToggleFilter("language")} 
+                />
+                <SortButton 
+                    sortOrder = {sortOrder}
+                    onClick= {onToggleSort} 
                 />
             </div>
 

@@ -1,6 +1,8 @@
 import SearchBar from "./SearchBar";
 import FilterBar from "./FilterBar";
+import type { SortOrder } from "../../types/filterTypes";
 import '../../styles/search/SearchFiltersSection.css';
+
 
 
 interface ISearchFiltersSectionProps{
@@ -16,10 +18,13 @@ interface ISearchFiltersSectionProps{
     //Botón Idioma
     languageValue: string;
     onLanguageSelect: (value: string) => void;
+    //Botón +/- votadas
+    sortOrder: SortOrder;
+    onToggleSort: () => void;
 };
 
 
-function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect, countryValue, onCountrySelect, languageValue, onLanguageSelect}: ISearchFiltersSectionProps){
+function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect, countryValue, onCountrySelect, languageValue, onLanguageSelect, sortOrder, onToggleSort}: ISearchFiltersSectionProps){
     
     return(
         <section className="search-filters-section">
@@ -33,7 +38,9 @@ function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect,
                 countryValue={countryValue}  
                 onCountrySelect={onCountrySelect}
                 languageValue={languageValue}  
-                onLanguageSelect={onLanguageSelect}     
+                onLanguageSelect={onLanguageSelect}
+                sortOrder = {sortOrder}
+                onToggleSort = {onToggleSort}    
             />   
         </section>
     );

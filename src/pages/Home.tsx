@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { type IFilters } from '../services/apiService';
+import type { SortOrder } from '../types/filterTypes';
 
 import Cards from "./Cards";
 import SearchFiltersSection from '../components/search/SearchFiltersSection';
@@ -7,6 +8,7 @@ import SearchFiltersSection from '../components/search/SearchFiltersSection';
 
 function Home(){
     const [filters, setFilters] = useState<IFilters>({});
+    const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
     const handleSearch = (value: string) => {
         setFilters((prevFilters) => ({...prevFilters, name: value}));
@@ -28,6 +30,11 @@ function Home(){
     };
 
 
+    const handleToggleSort = () => {
+        setSortOrder((prevSortOrder) => prevSortOrder === "desc" ? "asc" : "desc" );
+    };
+
+
 
     return(
         <>
@@ -41,10 +48,13 @@ function Home(){
                 onCountrySelect={handleCountrySelect}
                 languageValue={filters.language ?? ""}
                 onLanguageSelect={handleLanguageSelect}
+                sortOrder={sortOrder}
+                onToggleSort={handleToggleSort}
             />
 
             <Cards 
                 filters={filters}
+                // sortOrder={sortOrder}
             />
 
         </>
