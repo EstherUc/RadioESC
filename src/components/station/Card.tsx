@@ -26,7 +26,7 @@ function Card({favicon, name, tags, country, votes, isPlaying, onPlay, onPause}:
                     name={name}
                 />
                 
-                <div className={styles.info}>
+                <div className={styles.card__info}>
                     <RadioInfo
                         name={name}
                         tags={tags}

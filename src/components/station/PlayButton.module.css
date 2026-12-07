@@ -2,10 +2,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    gap: 8px;
+    min-width: 140px;
+    padding: 10px 15px;
     border: none;
-    border-radius: 50%;
+    border-radius: var(--border-radius-md);
     background-color: #333;
     color: white;
     font-size: 18px;
@@ -15,6 +16,17 @@
 
 .play__button:hover {
     background-color: #555;
+}
+
+/* Cuando la emisora está reproduciéndose */
+.play__button_pause {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-neon);
+}
+
+.play__button_pause:hover {
+    background-color: var(--color-primary-hover);
 }
 
 .play__button:focus-visible {

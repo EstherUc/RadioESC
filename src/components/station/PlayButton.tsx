@@ -19,12 +19,12 @@ function PlayButton({isPlaying, onPlay, onPause}:PlayButtonProps){
     return(
         <button 
             type= "button"
-            className={styles.play__button}
+            className={`${styles.play__button} ${isPlaying ? styles.play__button_pause : ""}`}
             onClick={handleClick}
             aria-label={isPlaying ? "Pausar emisora" : "Reproducir emisora"}
             title={isPlaying ? "Pausar": "Reproducir"}
         >
-        {isPlaying? "⏸" : "▶"}
+        {isPlaying? "⏸ Pausar" : "▶ Reproducir"}
         </button>
 
     );

@@ -56,9 +56,6 @@ function Cards({filters}: CardsProps){
         }
         setLoading(false);
       }
-      // getRadiosFromApi();
-      // return ()=> controller.abort();
-
       const timer = setTimeout(getRadiosFromApi, 400);
       return () => {
         clearTimeout(timer)
@@ -67,10 +64,8 @@ function Cards({filters}: CardsProps){
   
     },[filters]); //se ejecuta cuando cambian los filtros
   
-
     // Reproducir o reanudar una emisora
     const handlePlay = (station: IData) => {
-
         if (currentStation?.stationuuid === station.stationuuid) {
             // Si es la misma emisora, reanudamos
             resume();
@@ -81,8 +76,8 @@ function Cards({filters}: CardsProps){
 
     };
 
-   
-   if(loading){
+
+    if(loading){
       return(
         <p className="loading">Cargando Radios...</p>
       )
