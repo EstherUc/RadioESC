@@ -37,16 +37,19 @@ function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect, la
                 <FilterButton 
                     label = "Género"  
                     isOpen ={openFilter === "genre"} 
+                    hasSelection={Boolean(genreValue)}
                     onClick= {() => handleToggleFilter("genre")} 
                 />
                 <FilterButton 
                     label = "País" 
                     isOpen ={openFilter === "country"} 
+                    hasSelection={Boolean(countryValue)}
                     onClick= {() => handleToggleFilter("country")} 
                 />
                 <FilterButton 
                     label = "Idioma" 
                     isOpen ={openFilter === "language"} 
+                    hasSelection={Boolean(languageValue)}
                     onClick= {() => handleToggleFilter("language")} 
                 />
                 <SortButton 
