@@ -1,9 +1,11 @@
+import styles from "./Cards.module.css";
 import { useState,useEffect } from 'react'
 import { consoleLog } from '../services/logService'
 import { fetchRadios } from '../services/apiService';
 import type { IData, IFilters } from '../services/apiService';
 
 import Card from '../components/station/Card';
+import useAudioPlayer from "../hooks/useAudioPlayer";
 
 
 interface CardsProps{
@@ -16,6 +18,16 @@ function Cards({filters}: CardsProps){
     const [radios, setRadios] = useState<IData[]>([]);
     const [loading,setLoading] = useState(true);
     const [error,setError] = useState<string | null>(null);
+
+    //Acceso al reproductor compartido
+    const {
+      currentStation, 
+      isPlaying, 
+      play, 
+      pause, 
+      resume
+    } = useAudioPlayer();
+
 
     useEffect(()=>{
       const controller = new AbortController();
@@ -42,17 +54,30 @@ function Cards({filters}: CardsProps){
           setRadios(result.data);
           setError(null);
         }
-  
         setLoading(false);
       }
-      getRadiosFromApi();
-  
-      return ()=> controller.abort();
+      const timer = setTimeout(getRadiosFromApi, 400);
+      return () => {
+        clearTimeout(timer)
+        controller.abort()
+      };
   
     },[filters]); //se ejecuta cuando cambian los filtros
   
-   
-   if(loading){
+    // Reproducir o reanudar una emisora
+    const handlePlay = (station: IData) => {
+        if (currentStation?.stationuuid === station.stationuuid) {
+            // Si es la misma emisora, reanudamos
+            resume();
+        } else {
+            // Si es otra emisora, iniciamos su reproducción
+            play(station);
+        }
+
+    };
+
+
+    if(loading){
       return(
         <p className="loading">Cargando Radios...</p>
       )
@@ -69,15 +94,20 @@ function Cards({filters}: CardsProps){
     }
 
     return(
-        <div className="station_list">
+        <div className={styles.station_list}>
         {radios.map((station) => (
             <Card 
-                stationuuid={station.stationuuid} 
+                key={station.stationuuid} //Identifica la radio en la lista de radios
                 favicon={station.favicon}
                 name={station.name}
                 tags={station.tags}
                 country={station.country}
                 votes={station.votes}
+                isPlaying={
+                  currentStation?.stationuuid === station.stationuuid && isPlaying
+                }
+                onPlay={() => handlePlay(station)}
+                onPause={pause}
             />
         ))}
         </div>
