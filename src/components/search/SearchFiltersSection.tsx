@@ -21,10 +21,12 @@ interface ISearchFiltersSectionProps{
     //Botón +/- votadas
     sortOrder: SortOrder;
     onToggleSort: () => void;
+    //Limpiar filtros
+    onClearFilters: ()=> void;
 };
 
 
-function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect, countryValue, onCountrySelect, languageValue, onLanguageSelect, sortOrder, onToggleSort}: ISearchFiltersSectionProps){
+function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect, countryValue, onCountrySelect, languageValue, onLanguageSelect, sortOrder, onToggleSort, onClearFilters}: ISearchFiltersSectionProps){
     
     return(
         <section className="search-filters-section">
@@ -40,7 +42,8 @@ function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect,
                 languageValue={languageValue}  
                 onLanguageSelect={onLanguageSelect}
                 sortOrder = {sortOrder}
-                onToggleSort = {onToggleSort}    
+                onToggleSort = {onToggleSort}  
+                onClearFilters = {onClearFilters}  
             />   
         </section>
     );

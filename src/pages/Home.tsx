@@ -35,6 +35,11 @@ function Home(){
     };
 
 
+    const handleClearFilters = () => {
+        setFilters((prevFilters) => ({...prevFilters, tag:"", countrycode:"", language:"" }));
+    };
+
+
 
     return(
         <>
@@ -50,6 +55,7 @@ function Home(){
                 onLanguageSelect={handleLanguageSelect}
                 sortOrder={sortOrder}
                 onToggleSort={handleToggleSort}
+                onClearFilters={handleClearFilters}
             />
 
             <Cards 

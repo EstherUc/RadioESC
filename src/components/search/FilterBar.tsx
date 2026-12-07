@@ -4,6 +4,7 @@ import { useState } from "react";
 import FilterButton from "./FilterButton";
 import FilterOptions from "./FilterOptions";
 import SortButton from "./SortButton";
+import ClearFiltersButton from "./ClearFiltersButton";
 import "../../styles/search/FilterBar.css";
 
 
@@ -16,11 +17,12 @@ interface IFilterBarProps{
     onLanguageSelect: (value: string) => void;
     sortOrder: SortOrder;
     onToggleSort: () => void;
+    onClearFilters: () => void;
 };
 
 
 
-function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect, languageValue, onLanguageSelect, sortOrder, onToggleSort}: IFilterBarProps){
+function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect, languageValue, onLanguageSelect, sortOrder, onToggleSort, onClearFilters}: IFilterBarProps){
 
     const [openFilter, setOpenFilter]=useState<FilterCategory | null>(null);  //Guarda qué panel está abierto
     
@@ -28,6 +30,13 @@ function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect, la
     const handleToggleFilter = (category: FilterCategory) => {
         setOpenFilter((prevOpenFilter) => prevOpenFilter === category ? null : category );
     }
+
+    const handleClearAndClose = () => {
+        onClearFilters();
+        setOpenFilter(null);
+    };
+
+    const activeFiltersCount = [genreValue, countryValue, languageValue].filter(Boolean).length;
 
 
 
@@ -79,6 +88,13 @@ function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect, la
                     options= {LANGUAGE_OPTIONS}
                     selectedValue = {languageValue}
                     onSelect = {onLanguageSelect}    
+                />
+            )}
+
+            {activeFiltersCount>0 && (
+                <ClearFiltersButton 
+                    count={activeFiltersCount}
+                    onClick={handleClearAndClose} 
                 />
             )}
 
