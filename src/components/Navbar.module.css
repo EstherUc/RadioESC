@@ -1,0 +1,130 @@
+
+.navbar {
+    /* Colores del recuadro de la emisora que suena (cambiar aquí si se decide otro criterio) */
+    --navbar-playing-color: var(--color-success);   /* verde mientras suena */
+    --navbar-paused-color: var(--color-primary);    /* rojo en pausa */
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 12px;
+    padding: 8px 16px;
+    background-color: var(--color-header);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius-lg);
+}
+
+/* Logo: no se encoge */
+.navbar > .navbar__logo {
+    flex-shrink: 0;
+}
+
+.navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;   /* permite encoger el recuadro de la emisora */
+}
+
+/* Recuadro con el nombre de la emisora que suena y el botón de pausa/reanudar */
+.navbar__now_playing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 320px;
+    padding: 4px 6px 4px 12px;
+    border: 1px solid;
+    border-radius: var(--border-radius-pill);
+}
+
+.navbar__now_playing_playing {
+    border-color: var(--navbar-playing-color);
+    color: var(--navbar-playing-color);
+}
+
+.navbar__now_playing_paused {
+    border-color: var(--navbar-paused-color);
+    color: var(--navbar-paused-color);
+}
+
+.navbar__now_playing_name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--font-size-md);
+}
+
+.navbar__now_playing_button {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background-color: transparent;
+    color: inherit;
+    font-size: var(--font-size-md);
+    line-height: 1;
+}
+
+.navbar__now_playing_button:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 3px;
+}
+
+.navbar__button {
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background-color: transparent;
+}
+
+.navbar__button:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 3px;
+}
+
+.navbar__logo_image {
+    width: auto;
+    height: 40px;
+}
+
+.navbar__icon,
+.navbar__user {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+
+@media (min-width:1024px) {
+
+    .navbar {
+        margin: 20px;
+        padding: 10px 24px;
+    }
+
+    .navbar__actions {
+        gap: 20px;
+    }
+
+    .navbar__logo_image {
+        height: 56px;
+    }
+
+    .navbar__icon,
+    .navbar__user {
+        width: 40px;
+        height: 40px;
+    }
+
+    .navbar__now_playing_name {
+        font-size: var(--font-size-base);
+    }
+
+}

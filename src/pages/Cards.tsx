@@ -9,12 +9,12 @@ import useAudioPlayer from "../hooks/useAudioPlayer";
 
 
 interface CardsProps{
-    filters: IFilters;
-
+    filters?: IFilters;
+    stations?: IData[];   //si se pasa una lista (p. ej. favoritos) no se piden emisoras a la API
 }
 
 
-function Cards({filters}: CardsProps){
+function Cards({filters, stations}: CardsProps){
     const [radios, setRadios] = useState<IData[]>([]);
     const [loading,setLoading] = useState(true);
     const [error,setError] = useState<string | null>(null);
@@ -30,6 +30,10 @@ function Cards({filters}: CardsProps){
 
 
     useEffect(()=>{
+      if(stations){
+        return;
+      }
+
       const controller = new AbortController();
   
       const getRadiosFromApi = async()=>{
@@ -62,7 +66,7 @@ function Cards({filters}: CardsProps){
         controller.abort()
       };
   
-    },[filters]); //se ejecuta cuando cambian los filtros
+    },[filters, stations]); //se ejecuta cuando cambian los filtros
   
     // Reproducir o reanudar una emisora
     const handlePlay = (station: IData) => {
@@ -77,17 +81,19 @@ function Cards({filters}: CardsProps){
     };
 
 
-    if(loading){
+    const stationList = stations ?? radios;
+
+    if(!stations && loading){
       return(
         <p className="loading">Cargando Radios...</p>
       )
     }
-    if(error){
+    if(!stations && error){
       return(
         <p className="error">Error: {error}</p>
       )
     }
-    if (radios.length === 0) {
+    if (stationList.length === 0) {
       return (
         <p className="no_radios">No hay radios</p>
       )
@@ -95,9 +101,10 @@ function Cards({filters}: CardsProps){
 
     return(
         <div className={styles.station_list}>
-        {radios.map((station) => (
+        {stationList.map((station) => (
             <Card 
                 key={station.stationuuid} //Identifica la radio en la lista de radios
+                station={station}
                 favicon={station.favicon}
                 name={station.name}
                 tags={station.tags}

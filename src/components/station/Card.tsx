@@ -3,6 +3,8 @@ import styles from "./Card.module.css";
 import RadioImage from "./RadioImage";
 import RadioInfo from "./RadioInfo";
 import PlayButton from "./PlayButton";
+import FavoriteButton from "../favorites/FavoriteButton";
+import type { IData } from "../../services/apiService";
 
 interface CardProps{
     favicon: string;
@@ -10,12 +12,13 @@ interface CardProps{
     tags: string;
     country: string;
     votes: number;
+    station?: IData;   //si se pasa, se muestra el botón de favoritos
     isPlaying: boolean;
     onPlay: () => void;
     onPause: () => void;
 }
 
-function Card({favicon, name, tags, country, votes, isPlaying, onPlay, onPause}: CardProps){
+function Card({favicon, name, tags, country, votes, station, isPlaying, onPlay, onPause}: CardProps){
         
     return(
         <div className={styles.card}>
@@ -42,6 +45,7 @@ function Card({favicon, name, tags, country, votes, isPlaying, onPlay, onPause}:
                     onPlay={onPlay}
                     onPause={onPause}
                 />
+                {station && <FavoriteButton station={station} />}
             </div>
             
         </div>
