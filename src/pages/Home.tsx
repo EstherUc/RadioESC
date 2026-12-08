@@ -3,7 +3,7 @@ import { type IFilters } from '../services/apiService';
 import type { SortOrder } from '../types/filterTypes';
 
 import Cards from "./Cards";
-import SearchFiltersSection from '../components/search/SearchFiltersSection';
+import SearchFiltersSection from '../components/search/SearchFiltersSection/SearchFiltersSection';
 
 
 function Home(){

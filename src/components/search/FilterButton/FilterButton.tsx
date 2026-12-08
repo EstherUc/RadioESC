@@ -1,5 +1,5 @@
-import arrowDown from '../../assets/icons/flecha_abajo.png';
-import "../../styles/search/FilterButton.css";
+import arrowDown from '../../../assets/icons/flecha_abajo.png';
+import styles from "./FilterButton.module.css";
 
 interface IFilterButtonProps{
     label: string;
@@ -14,18 +14,18 @@ function FilterButton({label, isOpen, hasSelection, onClick}:IFilterButtonProps)
     return(
         
         <button 
-            className={`filter-button ${isOpen ? 'filter-button--active' : ''} ${hasSelection ? 'filter-button--selected' : ''}`}
+            className={` ${styles["filter-button"]} ${isOpen ? styles["filter-button--active"] : ''} ${hasSelection ? styles["filter-button--selected"] : ''}`}
             type="button"
             onClick={onClick}
             aria-expanded={isOpen}
         >
             {hasSelection && (
-                <span className="filter-button__indicator" aria-hidden="true">
+                <span className={styles["filter-button__indicator"]} aria-hidden="true">
                     ✓
                 </span>
             )}
             {label}
-            <img className="filter-button__arrow" src={arrowDown} alt="" width={15} height={15} />
+            <img className={styles["filter-button__arrow"]} src={arrowDown} alt="" width={15} height={15} />
         </button>
     );
 }

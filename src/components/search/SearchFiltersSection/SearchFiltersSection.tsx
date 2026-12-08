@@ -1,7 +1,7 @@
-import SearchBar from "./SearchBar";
-import FilterBar from "./FilterBar";
-import type { SortOrder } from "../../types/filterTypes";
-import '../../styles/search/SearchFiltersSection.css';
+import SearchBar from "../SearchBar/SearchBar";
+import FilterBar from "../FilterBar/FilterBar";
+import type { SortOrder } from "../../../types/filterTypes";
+import styles from "./SearchFiltersSection.module.css";
 
 
 
@@ -29,7 +29,7 @@ interface ISearchFiltersSectionProps{
 function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect, countryValue, onCountrySelect, languageValue, onLanguageSelect, sortOrder, onToggleSort, onClearFilters}: ISearchFiltersSectionProps){
     
     return(
-        <section className="search-filters-section">
+        <section className={styles["search-filters-section"]}>
             <SearchBar
                 searchValue={searchValue}
                 onSearch={onSearch}
