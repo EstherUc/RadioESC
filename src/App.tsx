@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import Navbar from './components/Navbar';
+import Navbar, { type Page } from './components/Navbar';
 import { FavoriteProvider } from './context/favoritesContext'
 import Favorites from './pages/Favorites';
 import Home from './pages/Home';
 
 function App() {
 
-  const [page, setPage] = useState<string>("home");
+  const [page, setPage] = useState<Page>("home");
 
   let body = <Home />
   if (page === "favorites") {
