@@ -1,6 +1,8 @@
 import styles from "./FavoriteButton.module.css";
 import type { IData } from "../../services/apiService";
 import useFavorites from "../../hooks/useFavorites";
+import radioNormal from "../../assets/icons/radio-normal.svg";
+import radioFavorita from "../../assets/icons/radio-favorita.svg";
 
 interface FavoriteButtonProps{
     station: IData;
@@ -19,7 +21,13 @@ function FavoriteButton({station}: FavoriteButtonProps){
             aria-label={favorite ? "Quitar de favoritos" : "Añadir a favoritos"}
             title={favorite ? "Quitar de favoritos" : "Añadir a favoritos"}
         >
-        {favorite ? "♥ Quitar de favoritos" : "♡ Añadir a favoritos"}
+        <img
+            className={styles.favorite__icon}
+            src={favorite ? radioFavorita : radioNormal}
+            alt=""
+            aria-hidden="true"
+        />
+        <span>{favorite ? "Quitar de favoritos" : "Añadir a favoritos"}</span>
         </button>
     );
 }
