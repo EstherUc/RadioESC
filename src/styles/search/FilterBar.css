@@ -1,0 +1,29 @@
+/* contenedor principal */
+.filter-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 600px;
+}
+
+
+/* distribución de los botones */
+.filter-bar__buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+
+/* Distribución de los botones en el móvil (2 y 2) para evitar desplazamientos al seleccionar o deseleccionar los filtros */
+@media (max-width: 480px) {
+    .filter-bar__buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

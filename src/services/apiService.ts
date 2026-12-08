@@ -50,7 +50,7 @@ async function fetchRadios(signal: AbortSignal, filters: IFilters = {}){
         }
 
         //Parámetros generales
-        url.searchParams.set("limit", "30");
+        url.searchParams.set("limit", "100");
         url.searchParams.set("hidebroken", "true");  //según la API con este parámetro excluye las emisoras que (según última comprobación de ellos) no funcionan correctamente
 
         consoleLog(url.href); // HACK
