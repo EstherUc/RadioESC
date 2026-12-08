@@ -6,6 +6,9 @@ import PlayButton from "./PlayButton";
 import FavoriteButton from "../favorites/FavoriteButton";
 import type { IData } from "../../services/apiService";
 
+import ErrorMessage from "../messages/ErrorMessage/ErrorMessage";
+import audioErrorIcon from "../../assets/icons/no_emision_disponible.png";
+
 interface CardProps{
     favicon: string;
     name: string;
@@ -14,11 +17,12 @@ interface CardProps{
     votes: number;
     station?: IData;   //si se pasa, se muestra el botón de favoritos
     isPlaying: boolean;
+    playbackError: string | null;
     onPlay: () => void;
     onPause: () => void;
 }
 
-function Card({favicon, name, tags, country, votes, station, isPlaying, onPlay, onPause}: CardProps){
+function Card({favicon, name, tags, country, votes, station, isPlaying, playbackError, onPlay, onPause}: CardProps){
         
     return(
         <div className={styles.card}>
@@ -38,6 +42,15 @@ function Card({favicon, name, tags, country, votes, station, isPlaying, onPlay, 
                     />
                 </div>
             </div>
+
+            {playbackError && (
+                <ErrorMessage
+                    title="Emisora no disponible"
+                    message={`${playbackError} Prueba con otra emisora.`}
+                    icon={audioErrorIcon}
+                    compact={true}
+                />
+            )}
 
             <div className={styles.card__player}>
                 <PlayButton
