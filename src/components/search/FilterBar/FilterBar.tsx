@@ -1,11 +1,11 @@
-import { COUNTRY_OPTIONS, GENRE_OPTIONS, LANGUAGE_OPTIONS } from "../../config/constantes";
-import type { FilterCategory, SortOrder } from "../../types/filterTypes";
+import { COUNTRY_OPTIONS, GENRE_OPTIONS, LANGUAGE_OPTIONS } from "../../../config/constantes";
+import type { FilterCategory, SortOrder } from "../../../types/filterTypes";
 import { useState } from "react";
-import FilterButton from "./FilterButton";
-import FilterOptions from "./FilterOptions";
-import SortButton from "./SortButton";
-import ClearFiltersButton from "./ClearFiltersButton";
-import "../../styles/search/FilterBar.css";
+import FilterButton from "../FilterButton/FilterButton";
+import FilterOptions from "../FilterOptions/FilterOptions";
+import SortButton from "../SortButton/SortButton";
+import ClearFiltersButton from "../ClearFiltersButton/ClearFiltersButton";
+import styles from "./FilterBar.module.css";
 
 
 interface IFilterBarProps{
@@ -41,8 +41,8 @@ function FilterBar({genreValue, onGenreSelect, countryValue, onCountrySelect, la
 
 
     return(
-        <div className="filter-bar">
-            <div className="filter-bar__buttons">
+        <div className={styles["filter-bar"]}>
+            <div className={styles["filter-bar__buttons"]}>
                 <FilterButton 
                     label = "Género"  
                     isOpen ={openFilter === "genre"} 

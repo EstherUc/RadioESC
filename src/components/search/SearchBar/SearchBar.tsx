@@ -1,5 +1,5 @@
-import lupa from '../../assets/icons/lupa.png'; 
-import '../../styles/search/SearchBar.css'
+import lupa from '../../../assets/icons/lupa.png'; 
+import styles from "./SearchBar.module.css";
 
 interface ISearchBarProps{
     searchValue: string;
@@ -10,11 +10,11 @@ interface ISearchBarProps{
 function SearchBar({searchValue, onSearch}: ISearchBarProps){
 
     return (
-        <div className="search-bar">
-            <img className="search-bar__icon" src={lupa} alt="" width={25} height={25}  />
+        <div className={styles["search-bar"]}>
+            <img className={styles["search-bar__icon"]} src={lupa} alt="" width={25} height={25}  />
             <input 
                 type="search"
-                className='search-bar__input' 
+                className={styles["search-bar__input"]}
                 placeholder="Buscar una emisora..." 
                 aria-label="Buscar una emisora" 
                 value={searchValue}

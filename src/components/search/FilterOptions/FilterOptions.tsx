@@ -1,5 +1,5 @@
-import type { IFilterOption } from "../../types/filterTypes";
-import "../../styles/search/FilterOptions.css";
+import type { IFilterOption } from "../../../types/filterTypes";
+import styles from "./FilterOptions.module.css";
 
 
 interface IFilterOptionsProps{
@@ -12,10 +12,10 @@ interface IFilterOptionsProps{
 function FilterOptions({ options, selectedValue, onSelect}: IFilterOptionsProps){
 
     return(
-        <div className="filter-options">
+        <div className={styles["filter-options"]}>
             {options.map((option) => (
                 <button 
-                    className={`filter-options__button ${selectedValue === option.optionValue ? 'filter-options__button--active' : ''}`}
+                    className={`${styles["filter-options__button"]} ${selectedValue === option.optionValue ? styles["filter-options__button--active"] : ''}`}
                     type="button"
                     key={option.optionValue}
                     aria-pressed = {selectedValue === option.optionValue}
