@@ -6,6 +6,11 @@ import type { IData, IFilters } from '../services/apiService';
 import type { SortOrder } from '../types/filterTypes';
 
 import Card from '../components/station/Card';
+import LoadingMessage from "../components/messages/LoadingMessage/LoadingMessage";
+import EmptyMessage from "../components/messages/EmptyMessage/EmptyMessage";
+import ErrorMessage from "../components/messages/ErrorMessage/ErrorMessage";
+import connectionError from "../assets/icons/error_conexion.png";
+
 import useAudioPlayer from "../hooks/useAudioPlayer";
 
 
@@ -20,15 +25,22 @@ function Cards({filters, stations, sortOrder}: CardsProps){
     const [radios, setRadios] = useState<IData[]>([]);
     const [loading,setLoading] = useState(true);
     const [error,setError] = useState<string | null>(null);
+    const [retryCount, setRetryCount] = useState<number>(0); //para que el useEffect cambie y se ejecute (para el botón Reintentar)
 
     //Acceso al reproductor compartido
     const {
       currentStation, 
       isPlaying, 
+      error: audioError, //recuperamos la propiedad error del contexto y asignamos nombre diferente porque ya hay en cards un error
       play, 
       pause, 
       resume
     } = useAudioPlayer();
+
+
+    const handleRetry= () => {
+      setRetryCount((prevRetryCount) => prevRetryCount +1);
+    }
 
 
     useEffect(()=>{
@@ -68,7 +80,7 @@ function Cards({filters, stations, sortOrder}: CardsProps){
         controller.abort()
       };
   
-    },[filters, stations]); //se ejecuta cuando cambian los filtros
+    },[filters, stations, retryCount]); //se ejecuta cuando cambian los filtros, la lista recibida o solicitar un reintento
   
     // Reproducir o reanudar una emisora
     const handlePlay = (station: IData) => {
@@ -87,18 +99,32 @@ function Cards({filters, stations, sortOrder}: CardsProps){
 
     if(!stations && loading){
       return(
-        <p className="loading">Cargando Radios...</p>
-      )
+        <LoadingMessage />
+      );
     }
     if(!stations && error){
       return(
-        <p className="error">Error: {error}</p>
-      )
+        <ErrorMessage
+            title="No se han podido cargar las emisoras"
+            message="No hemos podido conectar con el servicio de radio. Por favor, inténtalo de nuevo."
+            icon={connectionError}
+            onRetry={handleRetry}
+        />
+      );
     }
     if (stationList.length === 0) {
       return (
-        <p className="no_radios">No hay radios</p>
-      )
+        <EmptyMessage
+            title={stations
+                ? "Todavía no tienes emisoras favoritas"
+                : "No se han encontrado emisoras"
+            }
+            message={stations
+                ? "Añade tus emisoras preferidas para encontrarlas aquí."
+                : "Prueba con otros términos de búsqueda o modifica los filtros seleccionados."
+            }
+        />
+      );
     }
 
     const sortedRadios = sortOrder
@@ -121,6 +147,11 @@ function Cards({filters, stations, sortOrder}: CardsProps){
                 votes={station.votes}
                 isPlaying={
                   currentStation?.stationuuid === station.stationuuid && isPlaying
+                }
+                playbackError={
+                    currentStation?.stationuuid === station.stationuuid
+                        ? audioError
+                        : null
                 }
                 onPlay={() => handlePlay(station)}
                 onPause={pause}
