@@ -3,6 +3,7 @@ import { useState,useEffect } from 'react'
 import { consoleLog } from '../services/logService'
 import { fetchRadios } from '../services/apiService';
 import type { IData, IFilters } from '../services/apiService';
+import type { SortOrder } from '../types/filterTypes';
 
 import Card from '../components/station/Card';
 import useAudioPlayer from "../hooks/useAudioPlayer";
@@ -11,10 +12,11 @@ import useAudioPlayer from "../hooks/useAudioPlayer";
 interface CardsProps{
     filters?: IFilters;
     stations?: IData[];   //si se pasa una lista (p. ej. favoritos) no se piden emisoras a la API
+    sortOrder?: SortOrder;
 }
 
 
-function Cards({filters, stations}: CardsProps){
+function Cards({filters, stations, sortOrder}: CardsProps){
     const [radios, setRadios] = useState<IData[]>([]);
     const [loading,setLoading] = useState(true);
     const [error,setError] = useState<string | null>(null);
@@ -99,9 +101,16 @@ function Cards({filters, stations}: CardsProps){
       )
     }
 
+    const sortedRadios = sortOrder
+    ? [...stationList].sort((a, b) =>
+        sortOrder === "desc" ? b.votes - a.votes : a.votes - b.votes
+    )
+    : stationList;
+
+
     return(
         <div className={styles.station_list}>
-        {stationList.map((station) => (
+        {sortedRadios.map((station) => (
             <Card 
                 key={station.stationuuid} //Identifica la radio en la lista de radios
                 station={station}

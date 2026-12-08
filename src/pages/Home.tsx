@@ -60,7 +60,7 @@ function Home(){
 
             <Cards 
                 filters={filters}
-                // sortOrder={sortOrder}
+                sortOrder={sortOrder}
             />
 
         </>
