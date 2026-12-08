@@ -1,45 +1,63 @@
 import { createContext, type ReactNode, } from "react";
-import useLocalStorage from "../hooks/useLocalStorage";
+import useLocalStorage from "../services/localStorage";
+import type { IData } from "../services/apiService";
 
 
 interface IFavoriteProvider{
     children: ReactNode
 }
 
-interface IFavorite{
-    _id: string
-    
-}
-
 interface IFavoritesContextType {
-  favorites: IFavorite[];
-  isFavorite: (id: IFavorite['_id']) => boolean;
-  addFavorite: (item: IFavorite) => void;
-  removeFavorite: (item: IFavorite) => void;
-  toggleFavorite: (item: IFavorite) => void;
+  favorites: IData[];
+  isFavorite: (stationuuid: IData['stationuuid']) => boolean;
+  addFavorite: (station: IData) => void;
+  removeFavorite: (stationuuid: IData['stationuuid']) => void;
+  toggleFavorite: (station: IData) => void;
 }
 
 const FavoriteContext = createContext<IFavoritesContextType | null>(null)
 
 
-function FavoriteProvider({ children} : IFavoriteProvider) {
-    const [favorites, setFavorites] = useLocalStorage<IFavorite[]>("favorites", []);
-
-    function isFavorite(element : IFavorite) {
-        console.log("favorites",favorites)
-        return favorites.some(f => f._id === element._id);
+//Valida lo leído de localStorage: descarta lo que no sea emisora y los duplicados por stationuuid
+function parseFavorites(datos: unknown): IData[] | null {
+    if (!Array.isArray(datos)) {
+        return null;
     }
-    function addFavorite(element : IFavorite) {
-        if (!isFavorite(element)) {
-            setFavorites(old => ([ ...old, element ]))
+    const vistos = new Set<string>();
+    const result: IData[] = [];
+    for (const item of datos) {
+        if (
+            item && typeof item === "object" &&
+            typeof item.stationuuid === "string" && item.stationuuid !== "" &&
+            typeof item.name === "string" &&
+            typeof item.tags === "string" &&
+            typeof item.country === "string" &&
+            typeof item.votes === "number" &&
+            !vistos.has(item.stationuuid)
+        ) {
+            vistos.add(item.stationuuid);
+            result.push(item as IData);
         }
     }
-    function removeFavorite(element : IFavorite) {
-        setFavorites(old => old.filter(f => f._id !== element._id))
+    return result;
+}
+
+
+function FavoriteProvider({ children} : IFavoriteProvider) {
+    const [favorites, setFavorites] = useLocalStorage<IData[]>("favorites", [], parseFavorites);
+
+    function isFavorite(stationuuid : IData['stationuuid']) {
+        return favorites.some(f => f.stationuuid === stationuuid);
     }
-    function toggleFavorite(element : IFavorite) {
-        if (isFavorite(element)) {
-            removeFavorite(element)
+    function addFavorite(element : IData) {
+        setFavorites(old => old.some(f => f.stationuuid === element.stationuuid) ? old : [ ...old, element ])
+    }
+    function removeFavorite(stationuuid : IData['stationuuid']) {
+        setFavorites(old => old.filter(f => f.stationuuid !== stationuuid))
+    }
+    function toggleFavorite(element : IData) {
+        if (isFavorite(element.stationuuid)) {
+            removeFavorite(element.stationuuid)
         } else {
             addFavorite(element);
         }

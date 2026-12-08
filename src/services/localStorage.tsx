@@ -1,13 +1,28 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type Dispatch, type SetStateAction } from "react";
+import { consoleError } from "./logService";
 
 
-function useLocalStorage<T>(key: string, initialValue: T): [T, (valor: T) => void] {
+//parse (opcional): valida o limpia lo leído; si devuelve null se usa initialValue
+function useLocalStorage<T>(key: string, initialValue: T, parse?: (datos: unknown) => T | null): [T, Dispatch<SetStateAction<T>>] {
     const [valor, setValor] = useState<T>(() => {
-        const result = localStorage.getItem(key);
-        return result !== null ? (JSON.parse(result) as T) : initialValue;
+        try {
+            const result = localStorage.getItem(key);
+            if (result === null) {
+                return initialValue;
+            }
+            const datos: unknown = JSON.parse(result);
+            return parse ? (parse(datos) ?? initialValue) : (datos as T);
+        } catch (e) {
+            consoleError(e); //JSON corrupto o localStorage no disponible
+            return initialValue;
+        }
     });
     useEffect(() => {
-        localStorage.setItem(key, JSON.stringify(valor));
+        try {
+            localStorage.setItem(key, JSON.stringify(valor));
+        } catch (e) {
+            consoleError(e); //sin espacio o localStorage no disponible
+        }
     }, [key, valor]);
     return [valor, setValor];
 }
