@@ -53,16 +53,18 @@ async function fetchRadios(signal: AbortSignal, filters: IFilters = {}){
         url.searchParams.set("limit", "100");
         url.searchParams.set("hidebroken", "true");  //según la API con este parámetro excluye las emisoras que (según última comprobación de ellos) no funcionan correctamente
 
-        consoleLog(url.href); // HACK
 
         const result = await fetch(url,{signal:signal});
         if(!result.ok){
             throw new Error("La respuesta ha sido fallida");
         }
         const datos: IData[] = await result.json();
-        consoleLog(datos); //HACK
+        
+        //excluimos las emisoras que no tienen nombre
+        const validRadios = datos.filter( (station) => station.name?.trim() );
+
         return {
-            data: datos,
+            data: validRadios,
             error: null
         };
 
