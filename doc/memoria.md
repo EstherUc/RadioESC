@@ -39,6 +39,10 @@ Después llegó la parte de unir todo. Al juntar las ramas de navegación y favo
 
 Al final nos centramos en pulir la aplicación. Conectamos la ordenación por votos con el listado, pasamos los estilos del buscador a CSS modules, añadimos los mensajes de carga, error y lista vacía, adaptamos las tarjetas al móvil y dimos los últimos retoques de diseño a la cabecera y a la vista de favoritos.
 
+Como últimos retoques, Esther añadió un efecto de pulsación al logo, como si fuera una tecla ESC, y una mascota animada, DancingStickman. El muñeco aparece cuando isPlaying es true y desaparece al pausar o dejar de reproducir. Reutilizamos el componente en inicio y favoritos, con una prop opcional isFavorites y estilos adaptados a cada vista y al tamaño de pantalla.
+
+Al posicionar el muñeco, el buscador y los filtros quedaban por delante de la cabecera e impedían pulsar sus botones. Lo solucionamos con z-index: 1001 en los estilos base de la Navbar, tanto en escritorio como en móvil. También descartamos las emisoras sin nombre en el servicio de la API, sustituimos México por Paraguay en las opciones del filtro y usamos una imagen genérica si falla el favicon de una emisora.
+
 ## Diagramas
 
 ### Flujo de la aplicación
@@ -57,7 +61,7 @@ flowchart TD
     G -- "cargando" --> G1["LoadingMessage"]
     G -- "error" --> G2["ErrorMessage con botón Reintentar"]
     G -- "sin resultados" --> G3["EmptyMessage"]
-    G -- "con datos" --> H["Ordenar por votos y mostrar tarjetas"]
+    G -- "con datos" --> H["Ordenar si hay sortOrder y mostrar tarjetas"]
 
     D -- "favorites" --> I["Favorites lee favorites<br/>de FavoriteContext"]
     I --> J["Cards recibe stations = favorites"]
@@ -67,10 +71,14 @@ flowchart TD
 
     H --> L["Tarjeta: reproducir / pausar"]
     L --> M["AudioPlayerContext: único objeto Audio<br/>usa url_resolved y, si falta, url"]
+    O --> M
     M --> N{"Eventos del audio"}
     N -- "play" --> N1["isPlaying = true"]
     N -- "pause / ended" --> N2["isPlaying = false"]
     N -- "error" --> N3["isPlaying = false y error;<br/>aviso en la tarjeta"]
+    N1 --> DS1["DancingStickman: visible y bailando"]
+    N2 --> DS2["DancingStickman: oculto"]
+    N3 --> DS2
     M --> O["Recuadro del navbar con el nombre<br/>y botón pausar / reanudar"]
 
     H --> P["Botón de favoritos de la tarjeta"]
@@ -86,30 +94,7 @@ flowchart TD
 
 Este otro diagrama muestra cómo están organizados los componentes y qué partes usan los dos contextos compartidos: el del reproductor y el de los favoritos.
 
-```mermaid
-flowchart TD
-    MAIN["main.tsx"] --> APC["AudioPlayerProvider<br/>(AudioPlayerContext)"]
-    APC --> APP["App<br/>estado page"]
-    APP --> FP["FavoriteProvider<br/>(FavoriteContext + useLocalStorage)"]
-    FP --> NAV["Navbar<br/>logo, emisora actual, favoritos, usuario"]
-    FP --> VIEW{"page"}
-    FP --> TOP["ScrollToTopButton"]
-    VIEW -- "home" --> HOME["Home<br/>filters, sortOrder"]
-    VIEW -- "favorites" --> FAV["Favorites"]
-    HOME --> SFS["SearchFiltersSection<br/>SearchBar + FilterBar"]
-    HOME --> CARDS["Cards<br/>petición a la API"]
-    FAV -- "stations = favorites" --> CARDS
-    CARDS --> CARD["Card"]
-    CARD --> RI["RadioImage"]
-    CARD --> RINF["RadioInfo"]
-    CARD --> PB["PlayButton"]
-    CARD --> FB["FavoriteButton"]
-    CARDS --> API["services/apiService.ts<br/>Radio Browser API"]
-    FB -. "useFavorites" .-> FP
-    PB -. "useAudioPlayer" .-> APC
-    NAV -. "useAudioPlayer" .-> APC
-    FP --> LS[("localStorage")]
-```
+![Diagrama de componentes y contextos actualizado](./diagrama_componentes_y_contextos.png)
 
 ## Problemas que nos encontramos y cómo los resolvimos
 
