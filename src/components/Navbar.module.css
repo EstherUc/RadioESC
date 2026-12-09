@@ -1,3 +1,5 @@
+/* Estilos base */
+
 .navbar {
     /* Colores del recuadro de la emisora que suena (cambiar aquí si se decide otro criterio) */
     --navbar-playing-color: var(--color-success);
@@ -99,6 +101,17 @@
 .navbar__logo_image {
     width: auto;
     height: 60px;
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+/* Efecto de pulsación de la tecla ESC */
+.navbar__logo:active .navbar__logo_image {
+    transform: translateY(4px) scale(0.96);
+    filter: brightness(0.85);
+}
+
+.navbar__logo {
+    cursor: pointer;
 }
 
 .navbar__icon {
@@ -125,6 +138,7 @@
     position: fixed;
     width: 100%;
     justify-self: center;
+    z-index: 1001;
 }
 
 
@@ -165,13 +179,8 @@
     }
 
     .navbar__background {
-        align-items: center;
-        padding-bottom: 145px;
-        background-color: var(--color-background);
-        position: fixed;
-        width: 100%;
-        justify-self: center;
-    }
+    padding-bottom: 145px;
+}
 
 }
 

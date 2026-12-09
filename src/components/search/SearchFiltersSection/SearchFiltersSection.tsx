@@ -1,5 +1,6 @@
 import SearchBar from "../SearchBar/SearchBar";
 import FilterBar from "../FilterBar/FilterBar";
+import DancingStickman from "../../DancingStickman/DancingStickman";
 import type { SortOrder } from "../../../types/filterTypes";
 import styles from "./SearchFiltersSection.module.css";
 
@@ -34,6 +35,7 @@ function SearchFiltersSection({searchValue, onSearch, genreValue, onGenreSelect,
                 searchValue={searchValue}
                 onSearch={onSearch}
             />
+            <DancingStickman />
             <FilterBar 
                 genreValue={genreValue}  
                 onGenreSelect={onGenreSelect}     
