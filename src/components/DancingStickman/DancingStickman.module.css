@@ -1,0 +1,40 @@
+.dancing-stickman {
+    position: absolute;
+    top: 140px;
+    right: 40px;
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    pointer-events: none;
+    transform: scaleX(-1);
+}
+
+/* FAVORITOS */
+
+.dancing-stickman--favorites {
+    position: fixed;
+    top: auto;
+    right: auto;
+    bottom: 20px;
+    left: 16px;
+    z-index: 999;
+    transform: scaleX(1);
+}
+
+
+/* TABLET Y MÓVIL */
+
+@media (max-width: 1199px) {
+    .dancing-stickman {
+        position: fixed;
+        top: auto;
+        right: auto;
+        bottom: 20px;
+        left: 16px;
+        width: 85px;
+        height: 85px;
+        z-index: 999;
+        transform: scaleX(1);
+    }
+}
+

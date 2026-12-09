@@ -8,6 +8,7 @@
     width: 100%;
     padding: 20px 16px;
     padding-top: 120px;
+    position: relative;
 }
 
 @media (min-width:1024px) {
