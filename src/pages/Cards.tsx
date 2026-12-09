@@ -94,6 +94,30 @@ function Cards({filters, stations, sortOrder}: CardsProps){
 
     };
 
+    //Mostrar máximmo 4 estilos musicales (incluído el del filtro)
+    const getVisibleTags = (tags: String, selectedTag?: string):string => {
+      const allTags = tags
+        .split(",")
+        .map(tag => tag.trim())
+        .filter(tag => tag != "");
+
+        if (!selectedTag) {
+          return allTags.slice(0,4).join (", ");
+        }
+
+        const visibleTags = allTags.slice(0,3);
+
+        const normalizedSelectedTag = selectedTag.trim().toLowerCase();
+
+        const alreadyIncluded = visibleTags.some(
+          tag => tag.toLowerCase() === normalizedSelectedTag
+        );
+
+        if (!alreadyIncluded) {
+          visibleTags.push(selectedTag.trim());
+        }
+        return visibleTags.join(", ");
+    };
 
     const stationList = stations ?? radios;
 
@@ -142,7 +166,7 @@ function Cards({filters, stations, sortOrder}: CardsProps){
                 station={station}
                 favicon={station.favicon}
                 name={station.name}
-                tags={station.tags}
+                tags={getVisibleTags(station.tags, filters?.tag)}
                 country={station.country}
                 votes={station.votes}
                 isPlaying={

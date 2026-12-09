@@ -5,4 +5,5 @@
     max-height: 80px;
     object-fit: contain;
     flex-shrink: 0;
+    border-radius: var(--border-radius-md);
 }

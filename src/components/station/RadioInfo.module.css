@@ -1,4 +1,4 @@
-.station__tags {
+/* .station__tags {
     max-height: 50px;
     overflow-y: auto;
     overflow-x: hidden;
@@ -8,6 +8,12 @@
     line-height: 1.4;
     border: 1px solid var(--color-header);
     border-radius: 5px;
+} */
+
+.station__tags {
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
+    line-height: 1.4;
 }
 
 .station_info {
