@@ -1,0 +1,214 @@
+/* Estilos base */
+
+.navbar {
+    /* Colores del recuadro de la emisora que suena (cambiar aquí si se decide otro criterio) */
+    --navbar-playing-color: var(--color-success);
+    /* verde mientras suena */
+    --navbar-paused-color: var(--color-primary);
+    /* rojo en pausa */
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 12px;
+    padding: 8px 16px;
+    background-color: var(--color-header);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius-lg);
+    position: fixed;
+    width: 96%;
+    justify-self: center;
+}
+
+/* Logo: no se encoge */
+.navbar>.navbar__logo {
+    flex-shrink: 0;
+}
+
+.navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    /* permite encoger el recuadro de la emisora */
+}
+
+/* Recuadro con el nombre de la emisora que suena y el botón de pausa/reanudar */
+.navbar__now_playing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 320px;
+    padding: 4px 6px 4px 12px;
+    border: 1px solid;
+    border-radius: var(--border-radius-pill);
+    transform: translateY(3px);
+}
+
+.navbar__now_playing_playing {
+    border-color: var(--navbar-playing-color);
+    color: var(--navbar-playing-color);
+}
+
+.navbar__now_playing_paused {
+    border-color: var(--navbar-paused-color);
+    color: var(--navbar-paused-color);
+}
+
+.navbar__now_playing_name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--font-size-md);
+}
+
+.navbar__now_playing_button {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background-color: transparent;
+    color: inherit;
+    font-size: var(--font-size-md);
+    line-height: 1;
+}
+
+.navbar__now_playing_button:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 3px;
+}
+
+.navbar__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background-color: transparent;
+}
+
+.navbar__button:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 3px;
+}
+
+.navbar__logo_image {
+    width: auto;
+    height: 60px;
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+/* Efecto de pulsación de la tecla ESC */
+.navbar__logo:active .navbar__logo_image {
+    transform: translateY(4px) scale(0.96);
+    filter: brightness(0.85);
+}
+
+.navbar__logo {
+    cursor: pointer;
+}
+
+.navbar__icon {
+    min-width: 32px;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    display: block;
+}
+
+.navbar__user {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    transform: translateY(2px);
+}
+
+.navbar__background {
+    align-items: center;
+    padding-bottom: 105px;
+    background-color: var(--color-background);
+    position: fixed;
+    width: 100%;
+    justify-self: center;
+    z-index: 1001;
+}
+
+
+@media (min-width:1024px) {
+
+    .navbar {
+        margin: 20px;
+        padding: 10px 24px;
+    }
+
+    .navbar__actions {
+        gap: 20px;
+    }
+
+    .navbar__logo_image {
+        height: 86px;
+    }
+
+    .navbar__icon {
+        min-width: 32px;
+        width: 55px;
+        height: 55px;
+        object-fit: contain;
+    }
+
+    .navbar__user {
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
+    }
+
+    .navbar__now_playing_name {
+        font-size: var(--font-size-base);
+    }
+
+    .navbar__now_playing {
+        transform: translateY(5px);
+    }
+
+    .navbar__background {
+    padding-bottom: 145px;
+}
+
+}
+
+
+@media (max-width: 480px) {
+
+    .navbar__actions {
+        gap: 8px;
+    }
+
+    .navbar__now_playing {
+        gap: 5px;
+        max-width: 120px;
+        padding: 2px 4px 2px 8px;
+        transform: translateY(3px);
+    }
+
+    .navbar__now_playing_name {
+        font-size: var(--font-size-sm);
+    }
+
+    .navbar__now_playing_button {
+        width: 24px;
+        height: 24px;
+        font-size: var(--font-size-xs);
+    }
+
+    .navbar__user {
+        transform: translateY(1px);
+    }
+}

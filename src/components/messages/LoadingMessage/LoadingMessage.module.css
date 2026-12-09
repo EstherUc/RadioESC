@@ -1,0 +1,43 @@
+.loading-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    min-height: 250px;
+    padding: 32px 16px;
+}
+
+.loading-message__icon {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    animation: spin 1.2s linear infinite;  /* esto activa la animación */
+}
+
+.loading-message__title {
+    font-family: var(--font-family);
+    font-size: var(--font-size-lg);
+    color: var(--color-text);
+    margin: 0;
+}
+
+.loading-message__text {
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+
+/* esto hace que el icono de una vuelta de 360 grados  */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

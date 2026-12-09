@@ -1,0 +1,51 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius-lg);
+    padding: 15px;
+    background-color: var(--color-card);
+}
+
+.card__content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 15px;
+    min-width: 0;
+}
+
+.card__info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.card__actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.card__actions > button {
+    /* flex: 1; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px;
+}
+
+.card__actions > button:first-child {
+    flex: 3;
+}
+
+.card__actions > button:last-child {
+    flex: 1;
+}
+
