@@ -97,8 +97,8 @@ const COUNTRY_OPTIONS: IFilterOption[] = [
         optionValue: "PT"
     },
     {
-        textLabel: "México",
-        optionValue: "MX"
+        textLabel: "Paraguay",
+        optionValue: "PY"
     },
     {
         textLabel: "Argentina",
