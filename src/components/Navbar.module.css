@@ -1,8 +1,9 @@
-
 .navbar {
     /* Colores del recuadro de la emisora que suena (cambiar aquí si se decide otro criterio) */
-    --navbar-playing-color: var(--color-success);   /* verde mientras suena */
-    --navbar-paused-color: var(--color-primary);    /* rojo en pausa */
+    --navbar-playing-color: var(--color-success);
+    /* verde mientras suena */
+    --navbar-paused-color: var(--color-primary);
+    /* rojo en pausa */
 
     display: flex;
     align-items: center;
@@ -13,10 +14,13 @@
     background-color: var(--color-header);
     border: 1px solid var(--color-primary);
     border-radius: var(--border-radius-lg);
+    position: fixed;
+    width: 96%;
+    justify-self: center;
 }
 
 /* Logo: no se encoge */
-.navbar > .navbar__logo {
+.navbar>.navbar__logo {
     flex-shrink: 0;
 }
 
@@ -24,7 +28,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    min-width: 0;   /* permite encoger el recuadro de la emisora */
+    min-width: 0;
+    /* permite encoger el recuadro de la emisora */
 }
 
 /* Recuadro con el nombre de la emisora que suena y el botón de pausa/reanudar */
@@ -91,14 +96,29 @@
 
 .navbar__logo_image {
     width: auto;
-    height: 40px;
+    height: 60px;
 }
 
-.navbar__icon,
-.navbar__user {
-    width: 32px;
-    height: 32px;
+.navbar__icon {
+    min-width: 32px;
+    width: 38px;
+    height: 38px;
     object-fit: contain;
+}
+
+.navbar__user {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.navbar__background {
+    align-items: center;
+    padding-bottom: 105px;
+    background-color: var(--color-background);
+    position: fixed;
+    width: 100%;
+    justify-self: center;
 }
 
 
@@ -114,17 +134,33 @@
     }
 
     .navbar__logo_image {
-        height: 56px;
+        height: 86px;
     }
 
-    .navbar__icon,
+    .navbar__icon {
+        min-width: 32px;
+        width: 55px;
+        height: 55px;
+        object-fit: contain;
+    }
+
     .navbar__user {
-        width: 40px;
-        height: 40px;
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
     }
 
     .navbar__now_playing_name {
         font-size: var(--font-size-base);
+    }
+
+    .navbar__background {
+        align-items: center;
+        padding-bottom: 145px;
+        background-color: var(--color-background);
+        position: fixed;
+        width: 100%;
+        justify-self: center;
     }
 
 }
