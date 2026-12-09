@@ -27,7 +27,7 @@ function FavoriteButton({station}: FavoriteButtonProps){
             alt=""
             aria-hidden="true"
         />
-        <span>{favorite ? "Quitar de favoritos" : "Añadir a favoritos"}</span>
+        {/* <span>{favorite ? "Quitar de favoritos" : "Añadir a favoritos"}</span> */}
         </button>
     );
 }

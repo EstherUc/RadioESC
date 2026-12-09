@@ -52,12 +52,13 @@ function Card({favicon, name, tags, country, votes, station, isPlaying, playback
                 />
             )}
 
-            <div className={styles.card__player}>
+            <div className={styles.card__actions}>
                 <PlayButton
                     isPlaying={isPlaying}
                     onPlay={onPlay}
                     onPause={onPause}
                 />
+
                 {station && <FavoriteButton station={station} />}
             </div>
             
