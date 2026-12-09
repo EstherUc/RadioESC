@@ -3,7 +3,7 @@
     align-items: center;
     gap: 16px;
     width: 100%;
-    max-width: 600px;
+    max-width: clamp(600px, 45vw, 800px);
     margin: 0 auto;
     padding: 12px 20px;
 
