@@ -7,4 +7,11 @@
     gap: 20px;
     width: 100%;
     padding: 20px 16px;
+    padding-top: 120px;
+}
+
+@media (min-width:1024px) {
+    .search-filters-section {
+        padding-top: 155px;
+    }
 }
