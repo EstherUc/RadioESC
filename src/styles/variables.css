@@ -29,11 +29,6 @@
 
     /* TIPOGRAFÍA */
     --font-family: 'Roboto', Arial, sans-serif;
-    /* --font-size-sm: 12px;           Textos pequeños */
-    /* --font-size-md: 14px;           Información secundaria */
-    /* --font-size-base: 16px;         Texto general y botones */
-    /* --font-size-lg: 20px;           Nombres de emisoras */
-    /* --font-size-xl: 24px;           Títulos de secciones */
     /* clamp establece un tamaño mínimo, un tamaño adaptable y un tamaño máximo */
     --font-size-xs: clamp(12px, 0.8vw, 14px);
     --font-size-sm: clamp(14px, 0.9vw, 16px);
