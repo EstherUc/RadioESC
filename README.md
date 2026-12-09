@@ -53,15 +53,26 @@ RadioESC/
 ├── package.json
 ├── vite.config.ts
 ├── README.md
-├── memoria.md
+├── doc/                     # Memoria y diagramas
+│   ├── memoria.md
+│   ├── RadioESC_memoria.pdf
+│   ├── 01_diagrama_flujo.png
+│   ├── 02_diagrama_uml.png
+│   └── 03_diagrama_estructura.png
 ├── public/                  # favicon
 └── src/
     ├── main.tsx             # Punto de entrada; monta el reproductor
     ├── App.tsx              # Decide qué vista se muestra
     ├── assets/              # Logo e iconos
+    │   └── icons/           # Incluye stickman_bailando.gif
     ├── components/
     │   ├── Navbar.tsx       # Barra de navegación
+    │   ├── Navbar.module.css
+    │   ├── DancingStickman/ # Mascota animada
+    │   │   ├── DancingStickman.tsx
+    │   │   └── DancingStickman.module.css
     │   ├── Navigation/      # Botón para volver arriba
+    │   │   └── ScrollToTopButton/
     │   ├── favorites/       # Botón de favoritos
     │   ├── messages/        # Mensajes de carga, lista vacía y error
     │   ├── search/          # Buscador, filtros y ordenación
