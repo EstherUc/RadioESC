@@ -168,6 +168,4 @@ Hay algunas cosas que nos gustaría mejorar si seguimos trabajando en el proyect
 - Mostrar el error de reproducción también en el recuadro de la barra de navegación, porque ahora solo aparece en la tarjeta de la emisora, y esa tarjeta puede no estar en la vista que estamos viendo.
 - Añadir soporte para emisoras que emiten en HLS, por ejemplo con la biblioteca `hls.js`.
 - Revisar las emisoras con direcciones `http://`, que pueden dar problemas de contenido mixto.
-- Optimizar las imágenes, sobre todo el logo y el icono de usuario, que son bastante pesadas y ralentizan la carga.
-- Quitar algunos registros de depuración que dejamos en el servicio de la API mientras probábamos.
-- Cambiar el idioma del documento en `index.html` a español.
+
