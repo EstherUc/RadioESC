@@ -2,7 +2,7 @@
     position: fixed;
     bottom: 24px;
     right: 24px;
-    z-index: 100;
+    z-index: 1000;
 
     display: flex;
     align-items: center;
@@ -10,22 +10,33 @@
 
     width: 48px;
     height: 48px;
+    padding: 0;
 
-    background-color: var(--color-primary);
-    color: var(--color-text);
-    border: none;
+    background-color: var(--color-filter-selected);
+    border: 1px solid var(--color-primary);
     border-radius: 50%;
 
-    font-size: 28px;
     cursor: pointer;
-    box-shadow: var(--shadow-neon);
 
-    transition: background-color 0.3s, transform 0.3s;
+    transition: background-color 0.3s, box-shadow 0.3s;
 }
 
-.scroll-to-top-button:hover {
-    background-color: var(--color-primary-hover);
-    transform: translateY(-4px);
+.scroll-to-top-button__icon {
+    width: 25px;
+    height: 18px;
+    object-fit: contain;
+}
+
+@media (hover: hover) {
+    .scroll-to-top-button:hover {
+        background-color: var(--color-primary);
+        box-shadow: var(--shadow-neon);
+    }
+}
+
+.scroll-to-top-button:active {
+    background-color: var(--color-primary);
+    box-shadow: var(--shadow-neon);
 }
 
 .scroll-to-top-button:focus-visible {
@@ -33,22 +44,21 @@
     outline-offset: 3px;
 }
 
+
+/* VERSIÓN MÓVIL */
+
 @media (max-width: 480px) {
     .scroll-to-top-button {
-        bottom: 16px;
+        bottom: 20px;
         right: 16px;
         width: 44px;
         height: 44px;
-        font-size: 24px;
+    }
+
+    .scroll-to-top-button__icon {
+        width: 25px;
+        height: 18px;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .scroll-to-top-button {
-        transition: none;
-    }
 
-    .scroll-to-top-button:hover {
-        transform: none;
-    }
-}
